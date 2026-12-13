@@ -1,0 +1,113 @@
+/* map.css: the map page. Link your own style.css as well, before this
+   file, so the page keeps your fonts and palette. */
+
+/* The fonts, the header, the footer and the skip link come from style.css. */
+
+main {
+    padding: 0 1rem;
+}
+
+/* The footer is teal, so its link is orange: 4.60:1, as in the palette
+   comment in style.css. The rust link colour would be too dark here. */
+.site-footer a {
+    color: var(--accent);
+}
+
+/* The map and the 3D layer share one box. The canvas sits on top of the
+   map and lets every click and drag through to it. */
+.map-wrap {
+    position: relative;
+    height: 70vh;
+    min-height: 320px;
+}
+
+#map {
+    height: 100%;
+}
+
+/* Leaflet draws its tiles at z-index 200 and its zoom buttons and
+   credit line at 800 and above, so 500 puts the pin between them. */
+#scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 500;
+    pointer-events: none;
+}
+
+/* The form sits above the map in one row, and wraps onto more lines on
+   a narrow screen, so nothing scrolls sideways. It is a panel on the
+   chart: white, with a teal rule down the left, the heading font for
+   labels, and controls in the palette. */
+#controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--surface);
+    border-left: 4px solid var(--primary);
+    border-radius: 4px;
+}
+
+#controls label {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    color: var(--primary);
+}
+
+#controls select,
+#controls input {
+    font: inherit;
+    padding: 0.3rem 0.5rem;
+    border: 2px solid var(--primary);
+    border-radius: 4px;
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+#controls input {
+    width: 4.5rem;
+}
+
+#controls button {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    padding: 0.4rem 1.2rem;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--primary);
+    color: var(--on-primary);
+    cursor: pointer;
+}
+
+/* Rust, not orange, for the focus ring: on white, orange is too faint to
+   see (about 2:1), while rust is 6.42:1. */
+#controls select:focus-visible,
+#controls input:focus-visible,
+#controls button:focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
+}
+
+/* The right-click menu's button, inside Leaflet's popup: cream on teal
+   (8.66:1), the site's font, and the same orange focus ring as the nav. */
+.boat-menu-button {
+    font: inherit;
+    padding: 0.4rem 0.8rem;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--primary);
+    color: var(--on-primary);
+    cursor: pointer;
+}
+
+.boat-menu-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* AI disclosure: the map box and canvas rules come from the course's Example A. Claude (Anthropic) removed the example's font and header/footer rules so style.css shows through, moved the skip link to style.css, and added the orange footer link colour, the form's wrapping layout and its chart-panel styling, and the right-click menu button. */

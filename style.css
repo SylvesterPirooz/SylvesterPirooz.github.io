@@ -132,7 +132,9 @@ a { color: var(--link); }
   outline-offset: 4px;
 }
 
-/* Skip link — off screen until the keyboard reaches it */
+/* Skip link — off screen until the keyboard reaches it, then shown at the
+   top of the page as an orange bar, so a keyboard user can jump past the
+   header and nav. Both pages use it: map.html loads this file too. */
 .skip {
   position: absolute;
   left: -9999px;
@@ -268,6 +270,16 @@ main {
   .project {
     flex: 1 1 0;
   }
+
+  /* The game is the main project: it takes the full row, text on the
+     left and the screenshot and aquarium on the right. The other two
+     cards share the row below it. */
+  .project-featured {
+    flex: 1 1 100%;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 2rem;
+  }
 }
 
-/* AI disclosure: Claude (Anthropic) drafted the palette, type scale, and layout styles from the assignment handout, and in week 6 made the layout mobile-first with min-width media queries. */
+/* AI disclosure: Claude (Anthropic) drafted the palette, type scale, and layout styles from the assignment handout, and in week 6 made the layout mobile-first with min-width media queries; for Assignment 2 it moved the skip link comment, and made the game project a featured full-width card on wide screens. */

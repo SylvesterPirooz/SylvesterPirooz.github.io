@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jericho Beach on a map</title>
+    <meta name="description" content="A street map of Jericho Beach in Vancouver, from OpenStreetMap, with 3D sailboats drawn over it in Three.js.">
+    <link rel="canonical" href="https://sylvesterpirooz.github.io/map.html">
+    <meta property="og:title" content="Jericho Beach on a map">
+    <meta property="og:description" content="Sailboats on a map of Jericho Beach, Fulford Harbour and 1000 Beach Marina, in Three.js and Leaflet.">
+    <meta property="og:image" content="https://sylvesterpirooz.github.io/images/jericho-map.webp">
+    <meta property="og:url" content="https://sylvesterpirooz.github.io/map.html">
+    <!-- Built from Example A for Assignment 2: a Leaflet map with a
+         see-through Three.js layer on top. -->
+    <!-- Fonts first, then the site's stylesheet, then the map's -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="map.css">
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+    }
+    </script>
+    <script type="module" src="map.js"></script>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to the map</a>
+
+    <header class="site-header">
+        <p class="site-name">Andrew Pirooz</p>
+        <nav aria-label="Main">
+            <ul class="nav-list">
+                <li><a href="index.html#about">About Me</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="map.html" aria-current="page">Map</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <h1>Jericho Beach</h1>
+        <p class="lead">Jericho Beach will always have a special place in my
+            heart because it's a great way to see the West End. I anticipate
+            going to Jericho Beach every decade to see how much the West End
+            has developed. I can always appreciate the crystal clear view of
+            the English Bay and the sailboats and shipping container ships
+            that rest there. The whole beach makes me feel the "economy" of
+            the world and the weight of human accomplishment done and still
+            to do.</p>
+        <form id="controls">
+            <label for="place">Fly to</label>
+            <select id="place" name="place">
+                <option value="jericho">Jericho Beach</option>
+                <option value="fulford">Salt Spring Island (Fulford Harbour)</option>
+                <option value="granville">1000 Beach Marina</option>
+            </select>
+
+            <label for="zoom">Zoom (11 to 17)</label>
+            <input type="number" id="zoom" name="zoom" value="15"
+                min="11" max="17" step="1" required>
+
+            <button type="submit">Fly</button>
+        </form>
+        <div class="map-wrap">
+            <div id="map" aria-describedby="map-description"></div>
+            <canvas id="scene" aria-hidden="true"></canvas>
+        </div>
+        <p id="map-description">A street map of Jericho Beach on Vancouver's
+            west side, looking east toward downtown Vancouver across English
+            Bay. Three small 3D sailboats in rust, teal and cream turn, bob
+            and rock on the water off Jericho Beach, Fulford Harbour and
+            1000 Beach Marina, and grow as the map zooms in. The form above the
+            map flies to one of the three at a zoom from 11 to 17. Right-click
+            the map (or press and hold on a touch screen) to place another
+            boat there, and right-click a boat to remove it. Drag the map or
+            use the arrow keys to move it, and the + and - keys to zoom.</p>
+    </main>
+
+    <footer class="site-footer">
+        <p>The map tiles come from OpenStreetMap's servers, so they receive
+            the address of each visitor's computer, as any website does.
+            Map data &copy;
+            <a href="https://www.openstreetmap.org/copyright">OpenStreetMap
+            contributors</a>.</p>
+    </footer>
+</body>
+</html>
+<!-- AI disclosure: the page started from the course's Example A (Leaflet with a Three.js layer). Claude (Anthropic) added the site's fonts, stylesheet, header, nav and footer class, the Fly to form, and rewrote the title, description and map-description for Jericho Beach, the sailboats and the right-click menu, and added the canonical and Open Graph tags, with the share image made from a render of the page. -->

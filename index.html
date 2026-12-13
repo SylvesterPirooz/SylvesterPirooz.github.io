@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Skip link: the first thing a keyboard user reaches with Tab. It stays
+       hidden until focused, then lets them jump past the header and nav
+       straight to the main content. -->
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -26,6 +29,7 @@
         <li><a href="#about">About Me</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li><a href="map.html">Map</a></li>
       </ul>
     </nav>
   </header>
@@ -56,17 +60,21 @@
       <h2>Projects</h2>
       <p>Three things I want to accomplish in my career.</p>
       <div class="projects">
-        <article class="project">
-          <h3>Make my own videogame.</h3>
-          <p>I'm building a successor to Insaniquarium in Godot, coded in GDScript. You feed your fish so they grow and drop coins, then spend the coins on more fish. Mine will have twice as many fish and aliens as the original, plus quality-of-life upgrades that cut down the obsessive clicking. The gameplay loop is where I want it, and Level 2 is finished. The snail in the screenshot is a Pet: you choose which pets to bring into a level, aliens can't kill them, and each helps in its own way. The snail collects coins that land near it on the sea floor. Next come 3D models of every fish and alien in Blender, music in Bitwig Studio, and publicly available sound effects. One day I'd like to release it on Steam.</p>
-          <img class="project-shot" loading="lazy"
-               src="images/godot-project-thumb.webp"
-               srcset="images/godot-project-thumb.webp 400w, images/godot-project.webp 1200w"
-               sizes="(min-width: 900px) 240px, calc(100vw - 6rem)"
-               width="400" height="225"
-               alt="Screenshot of my Insaniquarium successor in Godot: two fish and a snail in a dark blue tank, with the shop bar along the top">
-          <div id="scene" role="img" aria-label="3D animation of Blippy, a white dolphin, swimming with two smaller dolphins in a teal aquarium with a sand floor, rising bubbles and a pink-flowered plant."></div>
-          <a href="https://godotengine.org/">More about Godot.</a>
+        <article class="project project-featured">
+          <div class="project-text">
+            <h3>Make my own videogame.</h3>
+            <p>I'm building a successor to Insaniquarium in Godot, coded in GDScript. You feed your fish so they grow and drop coins, then spend the coins on more fish. Mine will have twice as many fish and aliens as the original, plus quality-of-life upgrades that cut down the obsessive clicking. The gameplay loop is where I want it, and Level 2 is finished. The snail in the screenshot is a Pet: you choose which pets to bring into a level, aliens can't kill them, and each helps in its own way. The snail collects coins that land near it on the sea floor. Next come 3D models of every fish and alien in Blender, music in Bitwig Studio, and publicly available sound effects. One day I'd like to release it on Steam.</p>
+          </div>
+          <div class="project-media">
+            <img class="project-shot" loading="lazy"
+                 src="images/godot-project-thumb.webp"
+                 srcset="images/godot-project-thumb.webp 400w, images/godot-project.webp 1200w"
+                 sizes="(min-width: 900px) 360px, calc(100vw - 6rem)"
+                 width="400" height="225"
+                 alt="Screenshot of my Insaniquarium successor in Godot: two fish and a snail in a dark blue tank, with the shop bar along the top">
+            <div id="scene" role="img" aria-label="3D animation of Blippy, a white dolphin, swimming with two smaller dolphins in a teal aquarium with a sand floor, rising bubbles and a pink-flowered plant."></div>
+            <a href="https://godotengine.org/">More about Godot.</a>
+          </div>
         </article>
         <article class="project">
           <h3>Earn a security certification</h3>
